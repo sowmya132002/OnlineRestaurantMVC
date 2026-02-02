@@ -1,0 +1,24 @@
+﻿@model IEnumerable<OnlineRestaurantMVC.Models.FoodItem>
+
+<h2>Menu</h2>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Name</th>
+        <th>Price</th>
+        <th>Action</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.FoodName</td>
+            <td>@item.Price</td>
+            <td>
+                @Html.ActionLink("Add to Cart", "AddToCart", "Cart",
+                                 new { id = item.FoodId },
+                                 new { @class = "btn btn-success" })
+            </td>
+        </tr>
+    }
+</table>

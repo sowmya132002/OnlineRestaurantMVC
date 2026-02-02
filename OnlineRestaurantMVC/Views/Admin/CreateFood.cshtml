@@ -1,0 +1,27 @@
+﻿
+@model OnlineRestaurantMVC.Models.FoodItem
+
+<h2>Create Food Item</h2>
+
+@using (Html.BeginForm())
+{
+    <label>Food Name</label>
+    <br />
+    @Html.TextBoxFor(m => m.FoodName)
+    <br />
+    <br />
+
+    <label>Price</label>
+    <br />
+    @Html.TextBoxFor(m => m.Price)
+    <br />
+    <br />
+
+    <label>Category</label>
+    <br />
+    @Html.DropDownList("CategoryId", ViewBag.CategoryId as SelectList)
+    <br />
+    <br />
+
+    <input type="submit" value="Save" />
+}

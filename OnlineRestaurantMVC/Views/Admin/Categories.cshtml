@@ -1,0 +1,25 @@
+﻿@model IEnumerable<OnlineRestaurantMVC.Models.Category>
+
+<h2>Categories</h2>
+
+<p>
+    @Html.ActionLink("Add New Category", "CreateCategory")
+</p>
+
+<table border="1">
+    <tr>
+        <th>Category Name</th>
+        <th>Actions</th>
+    </tr>
+
+    @foreach (var item in Model)
+    {
+        <tr>
+            <td>@item.CategoryName</td>
+            <td>
+                @Html.ActionLink("Edit", "EditCategory", new { id = item.CategoryId }) |
+                @Html.ActionLink("Delete", "DeleteCategory", new { id = item.CategoryId })
+            </td>
+        </tr>
+    }
+</table>

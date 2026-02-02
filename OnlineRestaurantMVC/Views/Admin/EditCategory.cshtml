@@ -1,0 +1,16 @@
+﻿@model OnlineRestaurantMVC.Models.Category
+
+<h2>Edit Category</h2>
+
+@using (Html.BeginForm())
+{
+    @Html.HiddenFor(m => m.CategoryId)
+
+    <label>Category Name</label>
+    <br />
+    @Html.TextBoxFor(m => m.CategoryName)
+    <br />
+    <br />
+
+    <input type="submit" value="Update" />
+}

@@ -1,0 +1,33 @@
+﻿@model IEnumerable<OnlineRestaurantMVC.Models.CartItem>
+
+@{
+    ViewBag.Title = "ViewCart";
+}
+
+<h2>View Cart</h2>
+
+@if (Model == null || !Model.Any())
+{
+    <p>Your cart is empty.</p>
+}
+else
+{
+    <table border="1" class="table table-bordered">
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Qty</th>
+            <th>Total</th>
+        </tr>
+
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.ProductName</td>
+                <td>@item.Price</td>
+                <td>@item.Quantity</td>
+                <td>@(item.Price * item.Quantity)</td>
+            </tr>
+        }
+    </table>
+}

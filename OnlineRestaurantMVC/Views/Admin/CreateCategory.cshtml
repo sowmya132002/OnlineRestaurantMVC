@@ -1,0 +1,16 @@
+﻿@model OnlineRestaurantMVC.Models.Category
+
+<h2>Create Category</h2>
+
+@using (Html.BeginForm())
+{
+    <label>Category Name</label>
+    <br />
+    @Html.TextBoxFor(m => m.CategoryName)
+    <br />
+    <br />
+
+    <input type="submit" value="Save" />
+}
+
+

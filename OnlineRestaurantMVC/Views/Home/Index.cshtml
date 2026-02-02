@@ -1,0 +1,14 @@
+﻿@model IEnumerable<OnlineRestaurantMVC.Models.Category>
+
+@{
+    ViewBag.Title = "Index";
+}
+
+<h2>Categories</h2>
+@foreach (var item in Model)
+{
+    <a href="@Url.Action("FoodItems", new { id = item.CategoryId })">
+        <div class="card p-2 m-2">@item.CategoryName</div>
+    </a>
+}
+
